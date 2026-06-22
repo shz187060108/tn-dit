@@ -1,0 +1,41 @@
+{
+  "full_mse": 0.11703110599517823,
+  "num_images": 10000,
+  "routes": [
+    {
+      "high_noise_threshold": 0.95,
+      "cheap_fraction_observed": 0.0508,
+      "routed_mse": 0.11763423690795899
+    },
+    {
+      "high_noise_threshold": 0.9,
+      "cheap_fraction_observed": 0.0996,
+      "routed_mse": 0.11874743309020996
+    },
+    {
+      "high_noise_threshold": 0.85,
+      "cheap_fraction_observed": 0.1477,
+      "routed_mse": 0.11996997871398926
+    },
+    {
+      "high_noise_threshold": 0.8,
+      "cheap_fraction_observed": 0.1973,
+      "routed_mse": 0.1212442455291748
+    },
+    {
+      "high_noise_threshold": 0.75,
+      "cheap_fraction_observed": 0.2523,
+      "routed_mse": 0.12281204986572265
+    },
+    {
+      "high_noise_threshold": 0.7,
+      "cheap_fraction_observed": 0.3035,
+      "routed_mse": 0.12470427379608154
+    },
+    {
+      "high_noise_threshold": 0.6,
+      "cheap_fraction_observed": 0.4026,
+      "routed_mse": 0.13030980377197265
+    }
+  ]
+}

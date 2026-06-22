@@ -1,0 +1,11 @@
+{
+  "fid": 143.5568108654344,
+  "kid": null,
+  "kid_error": null,
+  "num_images": 1000,
+  "sampling_steps": 50,
+  "guidance_scale": 1.5,
+  "path": "routed",
+  "generation_seconds": 14.010291899903677,
+  "images_per_second": 71.37610030857924
+}

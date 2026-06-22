@@ -1,0 +1,67 @@
+experiment:
+  name: tn_dit_cifar10_quick
+  output_dir: outputs\main_tn_5k_seed42
+  seed: 42
+data:
+  type: cifar10
+  root: data
+  download: true
+  image_size: 32
+  channels: 3
+  num_classes: 10
+  batch_size: 512
+  num_workers: 0
+  random_horizontal_flip: true
+  cache_uint8: true
+model:
+  image_size: 32
+  in_channels: 3
+  patch_size: 4
+  hidden_dim: 192
+  depth: 4
+  num_heads: 8
+  mlp_ratio: 4.0
+  tangent_rank: 8
+  normal_channels: 48
+  normal_class_rank: 4
+  normal_depth: 1
+  dropout: 0.0
+  num_classes: 10
+  class_dropout_prob: 0.1
+  architecture: tn_dit
+  orthonormalize_mode: none
+  normal_project: true
+  normal_condition: noise_gated_label
+  normal_label_scale: 1.0
+  detach_normal_projection: true
+training:
+  steps: 5000
+  lr: 0.0008
+  weight_decay: 0.0
+  grad_clip: 1.0
+  log_every: 50
+  save_every: 500
+  amp: true
+  ema_decay: 0.999
+  warmup_steps: 200
+  lr_schedule: cosine
+  min_lr_ratio: 0.1
+loss:
+  pred_weight: 1.0
+  orth_weight: 0.002
+  normal_only_weight: 0.15
+  tangent_only_weight: 0.1
+  responsibility_sigma: 0.18
+diffusion:
+  timesteps: 1000
+  beta_schedule: cosine
+  prediction_type: velocity
+  process: ddpm
+sampling:
+  steps: 50
+  num_images: 36
+  guidance_scale: 1.5
+  stage_gated_sampling: true
+  normal_only_high_noise_until: 0.8
+  normal_only_low_noise_below: -1.0
+  sampler: ddim

@@ -1,0 +1,25 @@
+{
+  "full_mse": 0.09132513105869293,
+  "routed_mse": 0.14836703091859818,
+  "normal_mse": 0.16712752282619475,
+  "tangent_mse": 0.5967504858970643,
+  "orthogonality_abs_cos": 2.3565961271287962e-08,
+  "num_images": 320,
+  "regimes": {
+    "low": {
+      "full_mse": 0.16157050242369203,
+      "routed_mse": 0.23160332098774528,
+      "num_images": 87
+    },
+    "mid": {
+      "full_mse": 0.03628361674204265,
+      "routed_mse": 0.03628361674204265,
+      "num_images": 146
+    },
+    "high": {
+      "full_mse": 0.11344827454665611,
+      "routed_mse": 0.2532247592662943,
+      "num_images": 87
+    }
+  }
+}
