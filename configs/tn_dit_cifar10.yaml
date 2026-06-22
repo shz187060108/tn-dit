@@ -1,0 +1,82 @@
+experiment:
+  name: tn_dit_cifar10
+  output_dir: outputs/tn_dit_cifar10
+  seed: 42
+data:
+  type: cifar10
+  root: data
+  download: true
+  image_size: 32
+  channels: 3
+  num_classes: 10
+  batch_size: 512
+  num_workers: 0
+  random_horizontal_flip: true
+  cache_uint8: true
+model:
+  image_size: 32
+  in_channels: 3
+  patch_size: 4
+  hidden_dim: 192
+  depth: 4
+  num_heads: 8
+  mlp_ratio: 4.0
+  tangent_rank: 8
+  normal_channels: 48
+  normal_class_rank: 4
+  dropout: 0.0
+  num_classes: 10
+  class_dropout_prob: 0.1
+  architecture: tn_dit
+  normal_depth: 1
+  qr_orthonormalize: false
+  normal_project: true
+  orthonormalize_mode: none
+  normal_condition: noise_gated_label
+  normal_label_scale: 1.0
+  detach_normal_projection: true
+training:
+  steps: 100000
+  lr: 0.0001
+  weight_decay: 0.0
+  grad_clip: 1.0
+  log_every: 100
+  save_every: 5000
+  amp: true
+  ema_decay: 0.999
+  warmup_steps: 2000
+  lr_schedule: cosine
+  min_lr_ratio: 0.1
+loss:
+  pred_weight: 1.0
+  orth_weight: 0.002
+  decorrelation_weight: 0.0
+  tangent_l2_weight: 0.0
+  normal_l2_weight: 0.0
+  branch_weight: 0.0
+  normal_contraction_weight: 0.0
+  tangent_proxy_weight: 0.0
+  normal_proxy_suppression_weight: 0.0
+  responsibility_sigma: 0.18
+  detach_branch_basis: true
+  projection_eps: 0.0001
+  x0_contraction_weight: 0.0
+  x0_contraction_margin: 0.0
+  x0_improvement_weight: 0.25
+  normal_only_weight: 0.15
+  tangent_only_weight: 0.1
+  same_class_proxy_weight: 0.0
+  normal_class_sensitivity_weight: 0.0
+diffusion:
+  timesteps: 1000
+  beta_schedule: cosine
+  prediction_type: velocity
+  process: ddpm
+sampling:
+  steps: 50
+  num_images: 64
+  guidance_scale: 1.5
+  stage_gated_sampling: true
+  normal_only_high_noise_until: 0.8
+  normal_only_low_noise_below: -1.0
+  sampler: ddim
